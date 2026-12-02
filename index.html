@@ -324,7 +324,7 @@ function pct(mod,lv){const m=M(mod.id);return Math.round(((m.learned.length/mod.
 function lvPct(lv){return Math.round(lv.mods.reduce((a,m)=>a+pct(m),0)/lv.mods.length)}
 
 /* ===== Sprache ===== */
-const GREET="Hallo Jambo vergiss dein Ziel für 2028 nicht und motiviere dich";
+const GREET="Hallo Jambo vergiss dein Ziel für 2028 nicht";
 let voices=[];
 function loadVoices(){voices=speechSynthesis.getVoices()||[]}
 if("speechSynthesis" in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
