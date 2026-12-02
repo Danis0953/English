@@ -324,7 +324,6 @@ function pct(mod,lv){const m=M(mod.id);return Math.round(((m.learned.length/mod.
 function lvPct(lv){return Math.round(lv.mods.reduce((a,m)=>a+pct(m),0)/lv.mods.length)}
 
 /* ===== Sprache ===== */
-const GREET="Hallo Jambo vergiss dein Ziel für 2028 nicht";
 let voices=[];
 function loadVoices(){voices=speechSynthesis.getVoices()||[]}
 if("speechSynthesis" in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
@@ -347,16 +346,7 @@ function speak(text,lang="en-US"){
   };
   if(ss.speaking||ss.pending){try{ss.cancel()}catch(e){}setTimeout(go,80)}else go();   /* direkt im Tipp-Ereignis (iOS) */
 }
-let greeted=false;
-function splash(){
-  const d=document.createElement("div");
-  d.style.cssText="position:fixed;inset:0;z-index:99;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;gap:18px";
-  d.innerHTML='<div class="logo" style="font-size:34px">ENGLISH<small style="font-size:13px">BY DANIS</small></div><div style="color:#f5d77a;font-weight:700;font-size:20px;line-height:1.4;max-width:420px">'+GREET+'</div><button class="btn" style="font-size:18px;padding:14px 30px">▶ Start</button>';
-  document.body.appendChild(d);
-  const go=()=>{greeted=true;speak(GREET,"de-DE");d.remove()};
-  d.onclick=go;
-}
-window.addEventListener("load",splash);
+
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 function listen(cb,err){
   if(!SR){err("Spracherkennung wird von diesem Browser nicht unterstützt (Chrome/Android oder Safari nutzen).");return}
@@ -380,7 +370,6 @@ function home(){
   touchDay();
   const xp=S.xp,words=Object.values(S.mods).reduce((a,m)=>a+m.learned.length,0);
   shell(`
-  <div class="greet"><b>${GREET}</b><button class="btn sm" onclick="speak(GREET,'de-DE')">🔊</button></div>
   <div class="stats"><div class="stat"><b>${streak()}</b><span>Tage in Folge</span></div><div class="stat"><b>${words}</b><span>Wörter gelernt</span></div><div class="stat"><b>${xp}</b><span>Punkte</span></div></div>
   <h2>Wähle dein Level</h2>
   <div class="grid">${LEVELS.map(l=>`<button class="tile" onclick="level('${l.id}')"><div class="ic">${l.ic}</div><div><div class="t">${l.name}</div><div class="s">${l.cefr} · ${l.mods.length} Module</div><div class="bar"><i style="width:${lvPct(l)}%"></i></div></div></button>`).join("")}</div>
@@ -528,7 +517,7 @@ function dailyMix(){
 function result(lid,mid,title,p,simple){
   const back=mid?`module('${lid}','${mid}')`:(lid?`level('${lid}')`:"home()");
   shell(`<div class="panel" style="text-align:center"><div style="font-size:54px">${p>=80?"🏆":p>=50?"👍":"💪"}</div><h2>${title} abgeschlossen</h2>
-  ${simple?"":`<div class="big-w">${p}%</div>`}<p>${p>=80?"Stark!":"Weiter so – Wiederholung macht den Meister."}<br><b style="color:var(--gold2)">${GREET}</b></p>
+  ${simple?"":`<div class="big-w">${p}%</div>`}<p>${p>=80?"Stark!":"Weiter so – Wiederholung macht den Meister."}</p>
   <div class="row"><button class="btn" onclick="${back}">Weiter</button></div></div>`);
   speak(p>=80?"Great job!":"Keep going!");
 }
