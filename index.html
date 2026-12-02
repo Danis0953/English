@@ -347,6 +347,18 @@ function speak(text,lang="en-US"){
   if(ss.speaking||ss.pending){try{ss.cancel()}catch(e){}setTimeout(go,80)}else go();   /* direkt im Tipp-Ereignis (iOS) */
 }
 
+function splash(){
+  const d=document.createElement("div");
+  d.style.cssText="position:fixed;inset:0;z-index:99;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;gap:26px";
+  d.innerHTML='<div class="logo" style="font-size:38px">ENGLISH<small style="font-size:14px">BY DANIS</small></div><button class="btn" style="font-size:20px;padding:16px 40px">▶ Start</button>';
+  document.body.appendChild(d);
+  d.onclick=()=>{
+    /* stummer Aufruf schaltet die Sprachausgabe im Browser frei (iOS/Android) */
+    try{const u=new SpeechSynthesisUtterance(" ");u.volume=0;speechSynthesis.speak(u)}catch(e){}
+    d.remove();
+  };
+}
+window.addEventListener("load",splash);
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 function listen(cb,err){
   if(!SR){err("Spracherkennung wird von diesem Browser nicht unterstützt (Chrome/Android oder Safari nutzen).");return}
